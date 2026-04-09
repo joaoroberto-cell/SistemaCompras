@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Loja de Itens de JoJo</title>
+    <link rel="shortcut icon" href="./img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Loja Bizarra</h1>
+
+<div class="container">
+
+    <div class="menu">
+        <h2>Escolha seu Item</h2>
+
+        <form>
+
+            <p>Item:</p>
+            <input type="radio" name="produto" value="steel">  Steel Ball (R$50)<br>
+            <input type="radio" name="produto" value="esqueiro"> Esqueiro do Polpo (R$80)<br>
+            <input type="radio" name="produto" value="mascara"> Máscara Vampírica (R$100)<br>
+            <input type="radio" name="produto" value="flecha"> Flecha Misteriosa (R$120)<br>
+            <input type="radio" name="produto" value="requiem"> Flecha Misteriosa Requiem (R$150)<br>
+
+            <p>Quantidade:</p>
+            <input type="number" id="quantidade" min="1">
+
+            <p>Forma de pagamento:</p>
+            <select id="pagamento" onchange="mudarPagamento(this.value)">
+                <option value="">Escolha</option>
+                <option value="debito">Cartão de Débito</option>
+                <option value="credito">Cartão de Crédito</option>
+                <option value="0.1">Pix - 10%</option>
+            </select>
+            <div id="areaParcelas"></div>
+            <br>
+            <button type="button" onclick="adicionar()">Adicionar ao Carrinho</button>
+
+        </form>
+    </div>
+
+    <div class="menu-carrinho" id="carrinho">
+        <h2>Carrinho</h2>
+        <p id="lista">Itens:</p>
+       <p id="total">Preço:</p>
+
+        <button onclick="finalizar()">Finalizar Compra</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
